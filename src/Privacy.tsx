@@ -7,7 +7,7 @@ import { LINK_CLASS_NAME, Page } from './Layout';
 
 // privacy.html's title and description say the same, keep them in sync
 export const PRIVACY_TITLE = 'Privacy Policy';
-export const PRIVACY_UPDATED = 'November 27, 2026';
+export const PRIVACY_UPDATED = 'December 5, 2026';
 
 // the address NotSoBot's terms and privacy policy give for the company
 const COMPANY_ADDRESS = '254 Chapman Rd, Ste 208 #8692 Newark, Delaware 19702';
@@ -56,14 +56,18 @@ export function Privacy() {
           </ul>
           <p>
             On notsobot.com it also records when you click a button to add NotSoBot and when you finish adding it to a server, along with which part of the site or which other site the invite came from.
-            It records when you start logging in with Discord and when the login finishes, but not who logged in.
+            It records when you start logging in with Discord, along with which button or page you started from, and when the login finishes, but not who logged in.
             It also records when you click a button there that opens NotSoBot's store on Discord, along with which plan or credit pack the button was for, but not who clicked it or whether anything was bought.
+            It records when a search on the commands page finds nothing, along with what was searched for, shortened to 50 characters and with anything that looks like an ID, email address or IP address taken out.
+            It records when you open a page that doesn't exist, along with its address (with the same things taken out), and when you change the site's language in the footer, along with which language you changed from and to.
           </p>
           <p>
             On nsb.gg it records when you download a file or click a link to NotSoBot, along with the kind of file (image, video or audio), but not which file.
+            nsb.gg's own server also counts when Discord loads a preview of an nsb.gg link and when a file is downloaded from cdn.nsb.gg, along with the kind and format of the file (for example a PNG image) and whether it still exists, but not which file.
+            These counts are sent by the server, not your browser, so they include nothing about you: not your IP address, browser or account.
           </p>
           <p>
-            Page addresses are shortened before they're sent: server, member and file IDs and anything typed into a search box are left out, the language of notsobot.com's pages is recorded separately, and nothing after the address of a login page is sent.
+            Page addresses are shortened before they're sent: server, member and file IDs and anything typed into a search box are left out (apart from the commands page searches described above), the language of notsobot.com's pages is recorded separately, and nothing after the address of a login page is sent.
           </p>
           <p>
             It doesn't use cookies or store anything in your browser, and it doesn't keep your IP address.
@@ -89,6 +93,7 @@ export function Privacy() {
         <Section title='Your choices'>
           <p>
             You can block {ANALYTICS_DOMAIN} with any content blocker, and notsocompany.com, notsobot.com, notsogames.com and nsb.gg work the same without it.
+            A content blocker doesn't stop nsb.gg's server-side counts of link previews and downloads, which say nothing about who you are.
           </p>
         </Section>
 
