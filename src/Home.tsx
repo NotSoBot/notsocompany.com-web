@@ -1,86 +1,129 @@
-import { ArrowUpRight, Gamepad2, Plus } from 'lucide-react';
+import { ArrowUpRight, Gamepad2, Plus, WandSparkles, type LucideIcon } from 'lucide-react';
 
 import companyLogo from './assets/logos/NotSoCompanyLogo.svg';
 import notSoBotLogo from './assets/logos/NotSoLogo.svg';
 import notSoGamesLogo from './assets/logos/NotSoGamesLogo.svg';
+import notSoStudioLogo from './assets/logos/NotSoStudioLogo.svg';
 import { COMPANY_NAME } from './constants';
 import { LINK_CLASS_NAME, Page } from './Layout';
 import { useLogoEffect } from './lib/logoEffects';
 
 
-// notsocompany.com/ itself, laid out like nsb.gg's home page
+interface Product {
+  name: string,
+  // the product's own site, where its whole row goes
+  href: string,
+  // one line: what it is. The rest is on its own site
+  pitch: string,
+  logo: string,
+  // NotSoBot's logo swaps through its effects while its row is hovered, like nsb.gg's and notsobot.com's
+  logoEffects?: boolean,
+  // the one thing to do there, a button from `sm` up (a phone's row is the link itself)
+  action: {label: string, href: string, icon: LucideIcon},
+  // the flagship's action is the page's one primary button, the others stay quiet so the names carry the list
+  primary?: boolean,
+  // quiet text links under the pitch
+  links?: Array<{label: string, href: string}>,
+}
+
+// what the company owns, in the order they're listed. A new one (notsosafety.com is next) is one more entry: a row is
+// about 70px beside its button and 90px on a phone (the pitch takes two lines there). The marks are each site's own, copied as they are (the NSS and NSG plates
+// from notsostudio.com-web and notsobot.com-web src/assets/logos)
+const PRODUCTS: Array<Product> = [
+  {
+    name: 'NotSoBot',
+    href: 'https://notsobot.com',
+    pitch: 'The Discord bot for editing images, gifs, audio and video.',
+    logo: notSoBotLogo,
+    logoEffects: true,
+    action: {label: 'Add NotSoBot', href: 'https://notsobot.com/invite?src=company', icon: Plus},
+    primary: true,
+    // nsb.gg is its short links and file host. Its own terms and privacy policy name Not So LLC (d/b/a NotSoCompany)
+    // as its operator
+    links: [
+      {label: 'nsb.gg', href: 'https://nsb.gg'},
+      {label: 'Terms', href: 'https://notsobot.com/legal/tos'},
+      {label: 'Privacy', href: 'https://notsobot.com/legal/privacy'},
+    ],
+  },
+  {
+    // notso.studio redirects to it
+    name: 'NotSoStudio',
+    href: 'https://notsostudio.com',
+    pitch: 'NotSoBot\'s media editor in your browser.',
+    logo: notSoStudioLogo,
+    action: {label: 'Open the editor', href: 'https://notsostudio.com/editor', icon: WandSparkles},
+  },
+  {
+    // notso.games redirects to it
+    name: 'NotSoGames',
+    href: 'https://notsogames.com',
+    pitch: 'NotSoBot\'s games in your browser.',
+    logo: notSoGamesLogo,
+    action: {label: 'Play now', href: 'https://notsogames.com/play', icon: Gamepad2},
+  },
+];
+
+
+// notsocompany.com/ itself, one card like nsb.gg's home page
 export function Home() {
   return (
     <Page>
-      <header className='flex flex-col items-center gap-3 rounded-t-lg bg-deep px-8 py-10 text-center'>
-        <img src={companyLogo} alt='' className='w-36'/>
+      <header className='flex flex-col items-center gap-2.5 rounded-t-lg bg-deep px-8 py-6 text-center'>
+        <img src={companyLogo} alt='' className='w-28'/>
         <h1 className='text-2xl font-semibold text-white'>{COMPANY_NAME}</h1>
       </header>
-      <section className='flex flex-col items-center gap-3 px-4 pt-4 pb-4'>
-        <h2 className='font-sans text-sm font-semibold text-subtle'>What we own</h2>
-        <NotSoBot/>
-        <NotSoGames/>
+      <section className='flex flex-col gap-2 px-3 pt-4 pb-3 sm:px-4 sm:pb-4'>
+        {/* on the rows' own left edge, so it reads as their heading */}
+        <h2 className='px-3 font-sans text-sm font-semibold text-subtle sm:px-4'>What we own</h2>
+        {/* one list, not a card each: hairlines between the rows, every name on the same left edge */}
+        <ul className='divide-y divide-line overflow-hidden rounded-lg bg-surface-2'>
+          {PRODUCTS.map((product) => <ProductRow key={product.name} product={product}/>)}
+        </ul>
       </section>
     </Page>
   );
 }
 
 
-// the logo swaps through the effects on hover, like nsb.gg's and notsobot.com's
-function NotSoBot() {
+// the whole row is the link to the product's site (the name's link stretched over it), its button and text links sit
+// above that. Below `sm` there's no room for a button beside the text, so the row shows an arrow instead
+function ProductRow({ product }: {product: Product}) {
   const { effect, handlers } = useLogoEffect();
+  const Icon = product.action.icon;
   return (
-    <article className='flex w-full flex-col items-center gap-3 rounded-lg bg-surface-2 px-4 py-5 text-center'>
-      <a className='flex items-center gap-2.5' href='https://notsobot.com' {...handlers}>
-        <img src={effect ?? notSoBotLogo} alt='' className='size-11 shrink-0 object-contain'/>
-        <h3 className='font-display text-2xl font-semibold text-white'>NotSoBot</h3>
-      </a>
-      <p className='max-w-sm text-sm text-muted'>The Discord bot for editing images, gifs, audio and video, with tags, music and moderation.</p>
-      <div className='flex flex-wrap justify-center gap-2'>
-        <a className='btn btn-primary btn-sm' href='https://notsobot.com/invite?src=company'>
-          <Plus className='size-4'/>
-          Add NotSoBot
-        </a>
-        <a className='btn btn-secondary btn-sm' href='https://notsobot.com'>
-          notsobot.com
-          <ArrowUpRight className='size-4'/>
-        </a>
-        <a className='btn btn-secondary btn-sm' href='https://nsb.gg'>
-          nsb.gg
-          <ArrowUpRight className='size-4'/>
-        </a>
+    <li
+      className='relative flex items-center gap-3 px-3 py-3 transition-colors duration-150 hover:bg-surface-3/40 has-[[data-row-link]:focus-visible]:outline-2 has-[[data-row-link]:focus-visible]:-outline-offset-2 has-[[data-row-link]:focus-visible]:outline-brand sm:px-4'
+      {...((product.logoEffects) ? handlers : undefined)}
+    >
+      {/* one slot for every mark (the plates are 2:1, NotSoBot's is square), so the names line up */}
+      <img src={(product.logoEffects && effect) || product.logo} alt='' className='h-10 w-16 shrink-0 object-contain'/>
+      <div className='flex min-w-0 flex-1 flex-col gap-0.5'>
+        <h3 className='font-display text-lg leading-6 font-semibold text-white'>
+          <a data-row-link className='outline-none after:absolute after:inset-0' href={product.href}>{product.name}</a>
+        </h3>
+        {/* balanced, so a pitch that takes two lines never leaves a word or two alone on the second */}
+        <p className='text-sm text-balance text-muted'>{product.pitch}</p>
+        {(product.links) ? (
+          <nav className='mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-subtle' aria-label={`${product.name} links`}>
+            {product.links.map((link, index) => (
+              <span key={link.href} className='flex items-center gap-x-2'>
+                {(index) ? <span aria-hidden='true'>·</span> : null}
+                {/* a 40px tall touch area on a 16px line, the extra reaches over the row's own padding */}
+                <a className={`relative z-10 -my-3 py-3 ${LINK_CLASS_NAME}`} href={link.href}>{link.label}</a>
+              </span>
+            ))}
+          </nav>
+        ) : null}
       </div>
-      {/* NotSoBot's own terms and privacy policy, they name Not So LLC (d/b/a NotSoCompany) as its operator */}
-      <nav className='flex items-center gap-2 text-xs text-subtle'>
-        <a className={LINK_CLASS_NAME} href='https://notsobot.com/legal/tos'>Terms</a>
-        <span aria-hidden='true'>·</span>
-        <a className={LINK_CLASS_NAME} href='https://notsobot.com/legal/privacy'>Privacy</a>
-      </nav>
-    </article>
-  );
-}
-
-
-// notsogames.com: NotSoBot's games in the browser, signed in with Discord or as a guest. Its mark is the NSG one the games
-// site's navbar uses (notsobot.com-web src/assets/logos/NotSoGamesLogo.svg), a placeholder for now. notso.games redirects to it
-function NotSoGames() {
-  return (
-    <article className='flex w-full flex-col items-center gap-3 rounded-lg bg-surface-2 px-4 py-5 text-center'>
-      <a className='flex items-center gap-2.5' href='https://notsogames.com'>
-        <img src={notSoGamesLogo} alt='' className='h-11 w-auto shrink-0'/>
-        <h3 className='font-display text-2xl font-semibold text-white'>NotSoGames</h3>
+      <a
+        className={`btn btn-sm relative z-10 hidden h-9 shrink-0 sm:inline-flex ${(product.primary) ? 'btn-primary' : 'btn-secondary'}`}
+        href={product.action.href}
+      >
+        <Icon className='size-4'/>
+        {product.action.label}
       </a>
-      <p className='max-w-sm text-sm text-muted'>NotSoBot's games in your browser, like Flag Guesser and Letter Trail. Play with your servers, with anyone, or as a guest.</p>
-      <div className='flex flex-wrap justify-center gap-2'>
-        <a className='btn btn-primary btn-sm' href='https://notsogames.com/play'>
-          <Gamepad2 className='size-4'/>
-          Play now
-        </a>
-        <a className='btn btn-secondary btn-sm' href='https://notsogames.com'>
-          notsogames.com
-          <ArrowUpRight className='size-4'/>
-        </a>
-      </div>
-    </article>
+      <ArrowUpRight aria-hidden='true' className='size-4 shrink-0 text-subtle sm:hidden'/>
+    </li>
   );
 }
