@@ -1,8 +1,9 @@
-import { ArrowUpRight, Gamepad2, Plus, WandSparkles, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, Gamepad2, Plus, ShieldCheck, WandSparkles, type LucideIcon } from 'lucide-react';
 
 import companyLogo from './assets/logos/NotSoCompanyLogo.svg';
 import notSoBotLogo from './assets/logos/NotSoLogo.svg';
 import notSoGamesLogo from './assets/logos/NotSoGamesLogo.svg';
+import notSoSafetyLogo from './assets/logos/NotSoSafetyLogo.svg';
 import notSoStudioLogo from './assets/logos/NotSoStudioLogo.svg';
 import { COMPANY_NAME } from './constants';
 import { LINK_CLASS_NAME, Page } from './Layout';
@@ -26,9 +27,9 @@ interface Product {
   links?: Array<{label: string, href: string}>,
 }
 
-// what the company owns, in the order they're listed. A new one (notsosafety.com is next) is one more entry: a row is
+// what the company owns, in the order they're listed. A new one is one more entry: a row is
 // about 70px beside its button and 90px on a phone (the pitch takes two lines there). The marks are each site's own, copied as they are (the NSS and NSG plates
-// from notsostudio.com-web and notsobot.com-web src/assets/logos)
+// from notsostudio.com-web and notsobot.com-web src/assets/logos, NotSoSafetyLogo.svg from notsoart/notsosafety-logo/notsosafety-mark-dark.svg)
 const PRODUCTS: Array<Product> = [
   {
     name: 'NotSoBot',
@@ -61,6 +62,13 @@ const PRODUCTS: Array<Product> = [
     pitch: 'NotSoBot\'s games in your browser.',
     logo: notSoGamesLogo,
     action: {label: 'Play now', href: 'https://notsogames.com/play', icon: Gamepad2},
+  },
+  {
+    name: 'NotSoSafety',
+    href: 'https://notsosafety.com',
+    pitch: 'An open-source media safety classifier.',
+    logo: notSoSafetyLogo,
+    action: {label: 'View models', href: 'https://notsosafety.com/models', icon: ShieldCheck},
   },
 ];
 

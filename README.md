@@ -1,7 +1,7 @@
 # notsocompany.com-web
 NotSoCompany's Cloudflare Worker for `notsocompany.com`:
-- `notsocompany.com/`: what the company owns (NotSoBot, NotSoStudio, NotSoGames), laid out like nsb.gg's home page (`src/Home.tsx`, `index.html`)
-- `notsocompany.com/privacy`: the company's privacy policy, for this site and the Umami analytics it, notsobot.com, notsostudio.com, notsogames.com and nsb.gg load from `oasis.notsocompany.com` (notsobot.api's `analytics-umami`). NotSoBot's own policy is notsobot.com's (`src/Privacy.tsx`, `privacy.html`)
+- `notsocompany.com/`: what the company owns (NotSoBot, NotSoStudio, NotSoGames, NotSoSafety), laid out like nsb.gg's home page (`src/Home.tsx`, `index.html`)
+- `notsocompany.com/privacy`: the company's privacy policy, for this site and the Umami analytics it, notsobot.com, notsostudio.com, notsogames.com, notsosafety.com and nsb.gg load from `oasis.notsocompany.com` (notsobot.api's `analytics-umami`). NotSoBot's own policy is notsobot.com's (`src/Privacy.tsx`, `privacy.html`)
 - `www.notsocompany.com`, `notso.company`, `www.notso.company`: 301 to `notsocompany.com` with the path and query kept (`REDIRECT_DOMAINS` in `worker/index.ts`)
 - any other subdomain of either zone: a 404 (`{"code": 0, "message": "Not Found", "status": 404}`, like nsb.gg), the routes are catch-alls (`*notsocompany.com/*`, `*notso.company/*`)
 
