@@ -32,12 +32,14 @@ and reaching that product or the policy in one step.
 ## Capabilities and Constraints
 
 - The site stays this small: the products list and the privacy policy. A new product is a new row on the home page
-  (one entry in `PRODUCTS`, `src/Home.tsx`), not a new page.
+  (one entry in `PRODUCT_GROUPS`, `src/Home.tsx`), not a new page.
 - English only. No accounts, no sign-in, no forms.
 - The privacy policy states that the site sets no cookies, that its fonts and images come from notsocompany.com
   itself, and exactly what the analytics record. Changes to the site must keep those statements true, or the policy
   and its date change with them.
-- Products listed today: NotSoBot (with nsb.gg, its short links and file host), NotSoStudio, NotSoGames, NotSoSafety.
+- Products listed today, grouped into **Apps** and **Models**:
+  - **Apps:** NotSoBot (with nsb.gg, its short links and file host), NotSoStudio, NotSoGames, NotSoFish, NotSoSpace.
+  - **Models:** NotSoSafety.
 
 ## Brand Commitments
 
@@ -50,7 +52,7 @@ and reaching that product or the policy in one step.
 ## Evidence on Hand
 
 - Marks: `src/assets/logos/NotSoCompanyLogo.svg`, `NotSoLogo.svg` (with NotSoBot's real effect outputs in
-  `src/assets/logos/effects/`), `NotSoStudioLogo.svg`, `NotSoGamesLogo.svg`, `NotSoSafetyLogo.svg`.
+  `src/assets/logos/effects/`), `NotSoStudioLogo.svg`, `NotSoGamesLogo.svg`, `NotSoFishLogo.svg`, `NotSoSpaceLogo.svg`, `NotSoSafetyLogo.svg`.
 - The privacy policy text and the company's registered details: `src/Privacy.tsx`.
 - NotSoBot started in 2016 (`FOUNDED_YEAR`).
 - Not on hand, never to be made up: team or founder details, company history, user or server counts, testimonials,

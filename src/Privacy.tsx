@@ -34,7 +34,7 @@ export function Privacy() {
         </p>
 
         <Section title='Who we are'>
-          <p>{LEGAL_NAME} (doing business as {COMPANY_NAME}), a Delaware limited liability company, {COMPANY_ADDRESS}. We run NotSoBot, notsobot.com and nsb.gg.</p>
+          <p>{LEGAL_NAME} (doing business as {COMPANY_NAME}), a Delaware limited liability company, {COMPANY_ADDRESS}. We run NotSoBot (notsobot.com and nsb.gg), NotSoStudio (notsostudio.com), NotSoGames (notsogames.com), NotSoFish (notsofish.com), NotSoSpace (notsospace.com) and NotSoSafety (notsosafety.com).</p>
         </Section>
 
         <Section title='notsocompany.com'>

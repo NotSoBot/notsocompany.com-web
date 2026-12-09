@@ -1,9 +1,11 @@
-import { ArrowUpRight, Gamepad2, Plus, ShieldCheck, WandSparkles, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, Fish, Gamepad2, LayoutGrid, Plus, ShieldCheck, WandSparkles, type LucideIcon } from 'lucide-react';
 
 import companyLogo from './assets/logos/NotSoCompanyLogo.svg';
+import notSoFishLogo from './assets/logos/NotSoFishLogo.svg';
 import notSoBotLogo from './assets/logos/NotSoLogo.svg';
 import notSoGamesLogo from './assets/logos/NotSoGamesLogo.svg';
 import notSoSafetyLogo from './assets/logos/NotSoSafetyLogo.svg';
+import notSoSpaceLogo from './assets/logos/NotSoSpaceLogo.svg';
 import notSoStudioLogo from './assets/logos/NotSoStudioLogo.svg';
 import { COMPANY_NAME } from './constants';
 import { LINK_CLASS_NAME, Page } from './Layout';
@@ -27,48 +29,80 @@ interface Product {
   links?: Array<{label: string, href: string}>,
 }
 
-// what the company owns, in the order they're listed. A new one is one more entry: a row is
+interface ProductGroup {
+  title: string,
+  products: Array<Product>,
+}
+
+// what the company owns, grouped by Apps vs Models. A new one is one more entry: a row is
 // about 70px beside its button and 90px on a phone (the pitch takes two lines there). The marks are each site's own, copied as they are (the NSS and NSG plates
-// from notsostudio.com-web and notsobot.com-web src/assets/logos, NotSoSafetyLogo.svg from notsoart/notsosafety-logo/notsosafety-mark-dark.svg)
-const PRODUCTS: Array<Product> = [
+// from notsostudio.com-web and notsobot.com-web src/assets/logos, NotSoSafetyLogo.svg from notsoart/notsosafety-logo/notsosafety-mark-dark.svg,
+// NotSoFishLogo.svg and NotSoSpaceLogo.svg from their site favicons)
+const PRODUCT_GROUPS: Array<ProductGroup> = [
   {
-    name: 'NotSoBot',
-    href: 'https://notsobot.com',
-    pitch: 'The Discord bot for editing images, gifs, audio and video.',
-    logo: notSoBotLogo,
-    logoEffects: true,
-    action: {label: 'Add NotSoBot', href: 'https://notsobot.com/invite?src=company', icon: Plus},
-    primary: true,
-    // nsb.gg is its short links and file host. Its own terms and privacy policy name Not So LLC (d/b/a NotSoCompany)
-    // as its operator
-    links: [
-      {label: 'nsb.gg', href: 'https://nsb.gg'},
-      {label: 'Terms', href: 'https://notsobot.com/legal/tos'},
-      {label: 'Privacy', href: 'https://notsobot.com/legal/privacy'},
+    title: 'Apps',
+    products: [
+      {
+        name: 'NotSoBot',
+        href: 'https://notsobot.com',
+        pitch: 'The Discord bot for editing images, gifs, audio and video.',
+        logo: notSoBotLogo,
+        logoEffects: true,
+        action: {label: 'Add NotSoBot', href: 'https://notsobot.com/invite?src=company', icon: Plus},
+        primary: true,
+        // nsb.gg is its short links and file host. Its own terms and privacy policy name Not So LLC (d/b/a NotSoCompany)
+        // as its operator
+        links: [
+          {label: 'nsb.gg', href: 'https://nsb.gg'},
+          {label: 'Terms', href: 'https://notsobot.com/legal/tos'},
+          {label: 'Privacy', href: 'https://notsobot.com/legal/privacy'},
+        ],
+      },
+      {
+        // notso.studio redirects to it
+        name: 'NotSoStudio',
+        href: 'https://notsostudio.com',
+        pitch: 'A media editor in your browser.',
+        logo: notSoStudioLogo,
+        action: {label: 'Open the editor', href: 'https://notsostudio.com/editor', icon: WandSparkles},
+      },
+      {
+        // notso.games redirects to it
+        name: 'NotSoGames',
+        href: 'https://notsogames.com',
+        pitch: 'Multiplayer and solo games in your browser.',
+        logo: notSoGamesLogo,
+        action: {label: 'Play now', href: 'https://notsogames.com/play', icon: Gamepad2},
+      },
+      {
+        // notso.fish redirects to it
+        name: 'NotSoFish',
+        href: 'https://notsofish.com',
+        pitch: '3D multiplayer fishing and live aquariums.',
+        logo: notSoFishLogo,
+        action: {label: 'Explore cove', href: 'https://notsofish.com', icon: Fish},
+      },
+      {
+        // notso.space redirects to it
+        name: 'NotSoSpace',
+        href: 'https://notsospace.com',
+        pitch: 'Profiles, stats and account hub across our apps.',
+        logo: notSoSpaceLogo,
+        action: {label: 'Open Space', href: 'https://notsospace.com', icon: LayoutGrid},
+      },
     ],
   },
   {
-    // notso.studio redirects to it
-    name: 'NotSoStudio',
-    href: 'https://notsostudio.com',
-    pitch: 'NotSoBot\'s media editor in your browser.',
-    logo: notSoStudioLogo,
-    action: {label: 'Open the editor', href: 'https://notsostudio.com/editor', icon: WandSparkles},
-  },
-  {
-    // notso.games redirects to it
-    name: 'NotSoGames',
-    href: 'https://notsogames.com',
-    pitch: 'NotSoBot\'s games in your browser.',
-    logo: notSoGamesLogo,
-    action: {label: 'Play now', href: 'https://notsogames.com/play', icon: Gamepad2},
-  },
-  {
-    name: 'NotSoSafety',
-    href: 'https://notsosafety.com',
-    pitch: 'An open-source media safety classifier.',
-    logo: notSoSafetyLogo,
-    action: {label: 'View models', href: 'https://notsosafety.com/models', icon: ShieldCheck},
+    title: 'Models',
+    products: [
+      {
+        name: 'NotSoSafety',
+        href: 'https://notsosafety.com',
+        pitch: 'An open-source media safety classifier.',
+        logo: notSoSafetyLogo,
+        action: {label: 'View models', href: 'https://notsosafety.com/models', icon: ShieldCheck},
+      },
+    ],
   },
 ];
 
@@ -81,14 +115,18 @@ export function Home() {
         <img src={companyLogo} alt='' className='w-28'/>
         <h1 className='text-2xl font-semibold text-white'>{COMPANY_NAME}</h1>
       </header>
-      <section className='flex flex-col gap-2 px-3 pt-4 pb-3 sm:px-4 sm:pb-4'>
-        {/* on the rows' own left edge, so it reads as their heading */}
-        <h2 className='px-3 font-sans text-sm font-semibold text-subtle sm:px-4'>What we own</h2>
-        {/* one list, not a card each: hairlines between the rows, every name on the same left edge */}
-        <ul className='divide-y divide-line overflow-hidden rounded-lg bg-surface-2'>
-          {PRODUCTS.map((product) => <ProductRow key={product.name} product={product}/>)}
-        </ul>
-      </section>
+      <div className='flex flex-col gap-4 px-3 pt-4 pb-3 sm:px-4 sm:pb-4'>
+        {PRODUCT_GROUPS.map((group) => (
+          <section key={group.title} className='flex flex-col gap-2'>
+            {/* on the rows' own left edge, so it reads as their heading */}
+            <h2 className='px-3 font-sans text-sm font-semibold text-subtle sm:px-4'>{group.title}</h2>
+            {/* one list, not a card each: hairlines between the rows, every name on the same left edge */}
+            <ul className='divide-y divide-line overflow-hidden rounded-lg bg-surface-2'>
+              {group.products.map((product) => <ProductRow key={product.name} product={product}/>)}
+            </ul>
+          </section>
+        ))}
+      </div>
     </Page>
   );
 }
