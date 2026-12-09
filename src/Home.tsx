@@ -37,7 +37,7 @@ interface ProductGroup {
 // what the company owns, grouped by Apps vs Models. A new one is one more entry: a row is
 // about 70px beside its button and 90px on a phone (the pitch takes two lines there). The marks are each site's own, copied as they are (the NSS and NSG plates
 // from notsostudio.com-web and notsobot.com-web src/assets/logos, NotSoSafetyLogo.svg from notsoart/notsosafety-logo/notsosafety-mark-dark.svg,
-// NotSoFishLogo.svg and NotSoSpaceLogo.svg from their site favicons)
+// NotSoFishLogo.svg from notsoart/notsofish-logo/notsofish-mark-dark.svg, and NotSoSpaceLogo.svg from notsoart/notsospace-logo/notsospace-mark-dark.svg)
 const PRODUCT_GROUPS: Array<ProductGroup> = [
   {
     title: 'Apps',
